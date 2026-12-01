@@ -1,0 +1,716 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Natural Vegetation and Wildlife | Study Extraordinary</title>
+<style>
+:root{
+  --bg:#071b20;--panel:#102c31;--panel2:#173b3c;
+  --green:#6de0a0;--gold:#f4cf79;--text:#f4f7ee;
+  --muted:#b8ccc4;--line:#31534e;--blue:#83d6e8;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;background:var(--bg);color:var(--text);
+  font-family:Arial,Helvetica,sans-serif;line-height:1.6;
+}
+button{font:inherit;cursor:pointer}
+.topbar{
+  position:sticky;top:0;z-index:20;
+  background:rgba(7,27,32,.96);backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);padding:12px 4%;
+}
+.brand{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand h1{font-size:clamp(18px,3vw,25px);margin:0;color:var(--green)}
+.brand small{color:var(--muted)}
+.progress-wrap{height:5px;background:#23413d;margin-top:10px;border-radius:20px;overflow:hidden}
+#progress{height:100%;width:0;background:linear-gradient(90deg,var(--green),var(--gold));transition:width .5s}
+main{max-width:1120px;margin:auto;padding:22px 16px 30px}
+.hero{
+  min-height:300px;border:1px solid var(--line);border-radius:24px;
+  padding:clamp(22px,5vw,48px);display:flex;flex-direction:column;
+  justify-content:center;position:relative;overflow:hidden;
+  background:radial-gradient(circle at 85% 20%,#39745a 0,transparent 32%),
+  linear-gradient(135deg,#163d38,#0b242b 70%);
+}
+.hero:after{content:"🌳";position:absolute;right:5%;bottom:-24px;
+  font-size:clamp(100px,22vw,210px);opacity:.18;pointer-events:none}
+.eyebrow{color:var(--gold);font-weight:bold;letter-spacing:2px;text-transform:uppercase;font-size:12px}
+.hero h2{font-size:clamp(30px,6vw,54px);line-height:1.12;margin:12px 0;max-width:760px}
+.hero p{max-width:700px;color:var(--muted);font-size:17px}
+.scene-card{
+  margin-top:20px;border:1px solid var(--line);border-radius:22px;
+  overflow:hidden;background:var(--panel);
+}
+.scene-head{padding:22px 24px 10px}
+.scene-number{color:var(--gold);font-size:12px;font-weight:bold;letter-spacing:2px}
+.scene-head h2{font-size:clamp(24px,4vw,36px);margin:5px 0;color:var(--green)}
+.scene-head p{color:var(--muted);margin:0}
+.visual{
+  min-height:230px;padding:25px;display:grid;place-items:center;
+  background:linear-gradient(145deg,#173c39,#10292e);
+  border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+}
+.visual-art{width:100%;max-width:850px;text-align:center}
+.big-emoji{font-size:clamp(45px,9vw,86px);line-height:1.4}
+.visual-caption{font-size:clamp(16px,3vw,22px);color:var(--gold);font-weight:bold}
+.info-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;padding:20px 24px}
+.info{
+  background:var(--panel2);border:1px solid #315c52;border-radius:15px;padding:15px;
+  transition:transform .25s,border-color .25s;
+}
+.info:hover{transform:translateY(-3px);border-color:var(--green)}
+.info h3{margin:0 0 7px;color:var(--gold);font-size:17px}
+.info p{margin:0;color:#d5e4dc;font-size:14px}
+.keyline{margin:0 24px 20px;padding:15px 18px;border-left:4px solid var(--gold);
+  background:#1a3938;border-radius:8px;color:#eaf2e9}
+.controls{
+  display:flex;flex-wrap:wrap;gap:9px;align-items:center;
+  padding:16px 20px;border-top:1px solid var(--line);
+}
+.btn{
+  border:1px solid #477365;background:#1b403b;color:white;
+  border-radius:11px;padding:10px 15px;font-weight:bold;
+}
+.btn:hover{background:#28594c}
+.btn.primary{background:var(--green);color:#09251d;border-color:var(--green)}
+.btn.gold{background:var(--gold);color:#30260c;border-color:var(--gold)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.language-bar{display:flex;gap:7px;flex-wrap:wrap;margin:15px 0}
+.language-bar button{border-radius:30px;padding:8px 15px;background:#163832;color:white;border:1px solid #42675b}
+.language-bar button.active{background:var(--gold);color:#30260c;border-color:var(--gold);font-weight:bold}
+.voice-panel{
+  margin-top:16px;background:#102c31;border:1px solid var(--line);
+  padding:17px;border-radius:17px;
+}
+.voice-panel h3{margin:0 0 8px;color:var(--green)}
+#narrationText{color:#e5eee8;min-height:64px;margin:8px 0}
+.status{font-size:13px;color:var(--gold);min-height:22px}
+.navrow{display:flex;justify-content:space-between;gap:10px;margin:18px 0;flex-wrap:wrap}
+.footer{text-align:center;color:var(--muted);padding:28px 10px 10px;border-top:1px solid var(--line);margin-top:30px}
+.footer strong{display:block;color:var(--green);font-size:18px}
+.footer span{display:block;color:var(--gold);font-weight:bold}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+.scene-card{animation:rise .45s ease}
+@media(max-width:600px){
+  main{padding:14px 10px}
+  .scene-head{padding:18px 16px 9px}
+  .info-grid{padding:15px;grid-template-columns:1fr}
+  .keyline{margin:0 15px 15px}
+  .controls{padding:14px}
+  .visual{min-height:190px}
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <div>
+      <h1>🌿 Study Extraordinary</h1>
+      <small>Class 9 Geography · Natural Vegetation and Wildlife</small>
+    </div>
+    <small id="sceneCounter">Scene 1 / 12</small>
+  </div>
+  <div class="progress-wrap"><div id="progress"></div></div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="eyebrow">Explore India's natural heritage</div>
+  <h2>Natural Vegetation<br>and Wildlife</h2>
+  <p>Discover India's forests, plants, animals, ecosystems and the importance of conserving our rich biodiversity.</p>
+  <div class="language-bar" id="languageBar">
+    <button class="active" data-lang="en">English</button>
+    <button data-lang="bn">বাংলা</button>
+    <button data-lang="hi">हिन्दी</button>
+  </div>
+</section>
+
+<section class="scene-card" id="sceneCard">
+  <div class="scene-head">
+    <div class="scene-number" id="sceneNumber">SCENE 01</div>
+    <h2 id="sceneTitle">The Natural World</h2>
+    <p id="sceneSubtitle">A journey through India's biodiversity</p>
+  </div>
+  <div class="visual">
+    <div class="visual-art">
+      <div class="big-emoji" id="sceneEmoji">🌳 🐅 🦚</div>
+      <div class="visual-caption" id="visualCaption">A living web of nature</div>
+    </div>
+  </div>
+  <div class="info-grid" id="infoGrid"></div>
+  <div class="keyline" id="keyline"></div>
+  <div class="controls">
+    <button class="btn" id="previousBtn">← Previous</button>
+    <button class="btn primary" id="nextBtn">Next Scene →</button>
+  </div>
+</section>
+
+<section class="voice-panel">
+  <h3>🎧 Chapter Narration</h3>
+  <div id="narrationText">Choose a language and press Play Narration.</div>
+  <div class="controls" style="padding:0">
+    <button class="btn primary" id="playBtn">▶ Play Narration</button>
+    <button class="btn gold" id="pauseBtn">Ⅱ Pause</button>
+    <button class="btn" id="resumeBtn">▶ Resume</button>
+    <button class="btn" id="stopBtn">■ Stop</button>
+  </div>
+  <div class="status" id="voiceStatus" aria-live="polite">Narration ready.</div>
+</section>
+
+<div class="navrow">
+  <button class="btn" id="restartBtn">↺ Restart Chapter</button>
+  <button class="btn primary" id="finishBtn">Go to Final Recap ↓</button>
+</div>
+</main>
+
+<script>
+const scenes = [
+{
+ title:{en:"India: A Land of Biodiversity",bn:"ভারত: জীববৈচিত্র্যের দেশ",hi:"भारत: जैव विविधता की भूमि"},
+ subtitle:{en:"Plants, animals and the natural heritage",bn:"উদ্ভিদ, প্রাণী ও প্রাকৃতিক ঐতিহ্য",hi:"पौधे, जीव-जंतु और प्राकृतिक विरासत"},
+ emoji:"🌳 🐅 🦚 🐘",
+ caption:{en:"A rich natural heritage",bn:"সমৃদ্ধ প্রাকৃতিক ঐতিহ্য",hi:"समृद्ध प्राकृतिक विरासत"},
+ cards:[
+  {h:{en:"Plant diversity",bn:"উদ্ভিদ বৈচিত্র্য",hi:"पादप विविधता"},p:{en:"The textbook describes India as one of the world's twelve mega-biodiversity countries, with about 47,000 plant species.",bn:"পাঠ্যবইয়ে ভারতকে বিশ্বের বারোটি মেগা জীববৈচিত্র্যপূর্ণ দেশের একটি বলা হয়েছে। এখানে প্রায় ৪৭,০০০ উদ্ভিদ প্রজাতি রয়েছে।",hi:"पाठ्यपुस्तक भारत को विश्व के बारह महा-जैव विविधता वाले देशों में से एक बताती है। यहाँ लगभग 47,000 पादप प्रजातियाँ हैं।"}},
+  {h:{en:"Animal diversity",bn:"প্রাণী বৈচিত্র্য",hi:"जीव-जंतु विविधता"},p:{en:"The chapter gives an approximate figure of 90,000 animal species and describes India's rich freshwater and marine fish life.",bn:"অধ্যায়ে প্রায় ৯০,০০০ প্রাণী প্রজাতির কথা বলা হয়েছে এবং মিঠে জল ও সামুদ্রিক মাছের বৈচিত্র্যের উল্লেখ রয়েছে।",hi:"अध्याय में लगभग 90,000 जीव-जंतु प्रजातियों तथा मीठे और समुद्री जल की समृद्ध मछली विविधता का उल्लेख है।"}},
+  {h:{en:"Why it matters",bn:"এর গুরুত্ব",hi:"इसका महत्त्व"},p:{en:"Every species contributes to the balance and functioning of the natural environment.",bn:"প্রতিটি প্রজাতি প্রাকৃতিক পরিবেশের ভারসাম্য ও কার্যকারিতায় অবদান রাখে।",hi:"प्रत्येक प्रजाति प्राकृतिक पर्यावरण के संतुलन और कार्यप्रणाली में योगदान देती है।"}}
+ ],
+ key:{en:"India's natural heritage includes a remarkable variety of plants, animals and habitats.",bn:"ভারতের প্রাকৃতিক ঐতিহ্যে উদ্ভিদ, প্রাণী ও আবাসস্থলের অসাধারণ বৈচিত্র্য রয়েছে।",hi:"भारत की प्राकृतिक विरासत में पौधों, जीवों और आवासों की अद्भुत विविधता शामिल है।"},
+ narration:{
+ en:"India is one of the world's important biodiversity-rich countries. The chapter describes about forty-seven thousand plant species and approximately ninety thousand animal species. From tropical forests and mountain slopes to deserts, wetlands and coastal regions, different habitats support different forms of life. This variety of plants, animals and their habitats is a valuable natural heritage. In this chapter, we will understand how vegetation is distributed, how wildlife depends on habitats, and why conservation is essential.",
+ bn:"ভারত বিশ্বের গুরুত্বপূর্ণ জীববৈচিত্র্যপূর্ণ দেশগুলির একটি। এই অধ্যায়ে প্রায় সাতচল্লিশ হাজার উদ্ভিদ প্রজাতি এবং প্রায় নব্বই হাজার প্রাণী প্রজাতির উল্লেখ রয়েছে। উষ্ণমণ্ডলীয় বন, পাহাড়ের ঢাল, মরুভূমি, জলাভূমি ও উপকূলীয় অঞ্চলে ভিন্ন ভিন্ন আবাসস্থল গড়ে উঠেছে। এসব আবাসস্থল নানা ধরনের জীবকে আশ্রয় দেয়। উদ্ভিদ, প্রাণী ও তাদের আবাসস্থলের এই বৈচিত্র্য আমাদের মূল্যবান প্রাকৃতিক ঐতিহ্য। এই অধ্যায়ে আমরা উদ্ভিদের বিস্তার, বন্যপ্রাণীর আবাসস্থল এবং সংরক্ষণের গুরুত্ব জানব।",
+ hi:"भारत विश्व के महत्त्वपूर्ण जैव विविधता-समृद्ध देशों में से एक है। इस अध्याय में लगभग सैंतालीस हजार पादप प्रजातियों और करीब नब्बे हजार जीव-जंतु प्रजातियों का उल्लेख है। उष्णकटिबंधीय वनों, पर्वतीय ढलानों, मरुस्थलों, आर्द्रभूमियों और तटीय क्षेत्रों में अलग-अलग आवास मिलते हैं। ये आवास अनेक प्रकार के जीवों को सहारा देते हैं। पौधों, जीवों और उनके आवासों की यह विविधता हमारी मूल्यवान प्राकृतिक विरासत है। इस अध्याय में हम वनस्पति के वितरण, वन्यजीवों के आवास और संरक्षण के महत्त्व को समझेंगे।"
+ }
+},
+{
+ title:{en:"Natural Vegetation, Flora and Fauna",bn:"প্রাকৃতিক উদ্ভিদ, ফ্লোরা ও ফনা",hi:"प्राकृतिक वनस्पति, फ्लोरा और फौना"},
+ subtitle:{en:"Understanding the basic terms",bn:"মৌলিক ধারণাগুলি বোঝা",hi:"मूल अवधारणाओं को समझना"},
+ emoji:"🌱 🌿 🌼 🐒",
+ caption:{en:"Nature growing without human help",bn:"মানুষের সাহায্য ছাড়া বেড়ে ওঠা প্রকৃতি",hi:"मानव सहायता के बिना उगती प्रकृति"},
+ cards:[
+  {h:{en:"Natural vegetation",bn:"প্রাকৃতিক উদ্ভিদ",hi:"प्राकृतिक वनस्पति"},p:{en:"Plant communities that grow naturally without human aid and remain undisturbed for a long time are called virgin vegetation.",bn:"মানুষের সাহায্য ছাড়া স্বাভাবিকভাবে বেড়ে ওঠা এবং দীর্ঘদিন মানুষের দ্বারা অব্যাহতভাবে অক্ষত থাকা উদ্ভিদসমষ্টিকে ভার্জিন ভেজিটেশন বলা হয়।",hi:"जो पादप समुदाय बिना मानवीय सहायता के प्राकृतिक रूप से उगते हैं और लंबे समय तक अछूते रहते हैं, उन्हें प्राकृतिक या वर्जिन वनस्पति कहा जाता है।"}},
+  {h:{en:"Flora and fauna",bn:"ফ্লোরা ও ফনা",hi:"फ्लोरा और फौना"},p:{en:"Flora means the plants of a region or period. Fauna means the animal species of a region or period.",bn:"কোনো অঞ্চল বা সময়ের উদ্ভিদসমষ্টিকে ফ্লোরা এবং প্রাণী প্রজাতিকে ফনা বলা হয়।",hi:"किसी क्षेत्र या काल के पौधों को फ्लोरा और वहाँ के जीव-जंतुओं को फौना कहते हैं।"}},
+  {h:{en:"Indigenous and exotic",bn:"দেশীয় ও বহিরাগত",hi:"देशज और विदेशी"},p:{en:"Species that are purely Indian are called endemic or indigenous. Plants brought from outside India are termed exotic.",bn:"যেসব প্রজাতি সম্পূর্ণ ভারতীয়, সেগুলিকে স্থানীয় বা দেশীয় বলা হয়। ভারতের বাইরে থেকে আসা উদ্ভিদকে বহিরাগত বলা হয়।",hi:"जो प्रजातियाँ मूल रूप से भारतीय हैं, उन्हें स्थानिक या देशज कहा जाता है। भारत के बाहर से आए पौधों को विदेशी कहा जाता है।"}}
+ ],
+ key:{en:"Cultivated crops and orchards are vegetation, but they are not natural vegetation.",bn:"চাষ করা ফসল ও ফলের বাগান উদ্ভিদসমষ্টির অংশ হলেও প্রাকৃতিক উদ্ভিদ নয়।",hi:"खेती की फसलें और फलोद्यान वनस्पति का हिस्सा हैं, लेकिन प्राकृतिक वनस्पति नहीं हैं।"},
+ narration:{
+ en:"Natural vegetation refers to a plant community that has grown naturally without human assistance and has remained undisturbed for a long time. Such vegetation is called virgin vegetation. Cultivated crops and orchards are not included in natural vegetation because they are grown with human help. The term flora refers to the plants of a particular region or period, while fauna refers to its animal species. Species that are purely Indian are called endemic or indigenous. Plants that have come from outside India are called exotic.",
+ bn:"প্রাকৃতিক উদ্ভিদ বলতে এমন উদ্ভিদসমষ্টিকে বোঝায়, যা মানুষের সাহায্য ছাড়া স্বাভাবিকভাবে বেড়ে উঠেছে এবং দীর্ঘদিন মানুষের দ্বারা অক্ষত রয়েছে। একে ভার্জিন ভেজিটেশন বলা হয়। চাষ করা ফসল ও ফলের বাগান প্রাকৃতিক উদ্ভিদের অন্তর্ভুক্ত নয়, কারণ এগুলি মানুষের সাহায্যে উৎপন্ন হয়। কোনো অঞ্চল বা সময়ের উদ্ভিদকে ফ্লোরা এবং প্রাণী প্রজাতিকে ফনা বলা হয়। সম্পূর্ণ ভারতীয় প্রজাতি দেশীয় বা স্থানীয়, আর ভারতের বাইরে থেকে আসা উদ্ভিদ বহিরাগত নামে পরিচিত।",
+ hi:"प्राकृतिक वनस्पति उस पादप समुदाय को कहते हैं जो बिना मानवीय सहायता के प्राकृतिक रूप से उगा हो और लंबे समय तक अछूता रहा हो। इसे वर्जिन वनस्पति भी कहा जाता है। खेती की फसलें और फलोद्यान प्राकृतिक वनस्पति में शामिल नहीं होते, क्योंकि इन्हें मानव सहायता से उगाया जाता है। किसी क्षेत्र या काल के पौधों को फ्लोरा और वहाँ के जीव-जंतुओं को फौना कहते हैं। मूल रूप से भारतीय प्रजातियाँ देशज या स्थानिक कहलाती हैं, जबकि भारत के बाहर से आए पौधे विदेशी कहलाते हैं।"
+ }
+},
+{
+ title:{en:"Factors Affecting Distribution",bn:"বিস্তারে প্রভাব ফেলা উপাদান",hi:"वितरण को प्रभावित करने वाले कारक"},
+ subtitle:{en:"Relief, soil and climate",bn:"ভূপ্রকৃতি, মাটি ও জলবায়ু",hi:"धरातल, मिट्टी और जलवायु"},
+ emoji:"⛰️ 🪨 ☀️ 🌧️",
+ caption:{en:"Different conditions, different vegetation",bn:"ভিন্ন পরিবেশে ভিন্ন উদ্ভিদ",hi:"अलग परिस्थितियाँ, अलग वनस्पति"},
+ cards:[
+  {h:{en:"Relief and land",bn:"ভূপ্রকৃতি ও ভূমি",hi:"धरातल और भूमि"},p:{en:"Mountainous, plateau, plain, rough and undulating land support different forms of vegetation.",bn:"পাহাড়ি, মালভূমি, সমভূমি, অসমতল ও ঢেউখেলানো ভূমিতে বিভিন্ন ধরনের উদ্ভিদ জন্মায়।",hi:"पर्वतीय, पठारी, मैदानी, ऊबड़-खाबड़ और लहरदार भूमि पर अलग-अलग प्रकार की वनस्पति मिलती है।"}},
+  {h:{en:"Soil",bn:"মাটি",hi:"मिट्टी"},p:{en:"Sandy desert soils support cactus and thorny bushes. Wet, marshy and deltaic soils support mangroves.",bn:"মরুভূমির বালুকাময় মাটিতে ক্যাকটাস ও কাঁটাযুক্ত ঝোপ জন্মায়। জলাভূমি ও বদ্বীপের মাটিতে ম্যানগ্রোভ জন্মায়।",hi:"रेगिस्तान की रेतीली मिट्टी में कैक्टस और काँटेदार झाड़ियाँ उगती हैं। गीली, दलदली और डेल्टाई मिट्टी में मैंग्रोव मिलते हैं।"}},
+  {h:{en:"Temperature and climate",bn:"তাপমাত্রা ও জলবায়ু",hi:"तापमान और जलवायु"},p:{en:"Temperature, humidity and precipitation strongly influence the character and extent of vegetation.",bn:"তাপমাত্রা, আর্দ্রতা ও বৃষ্টিপাত উদ্ভিদের প্রকৃতি ও বিস্তারকে গভীরভাবে প্রভাবিত করে।",hi:"तापमान, आर्द्रता और वर्षण वनस्पति के स्वरूप और विस्तार को प्रभावित करते हैं।"}}
+ ],
+ key:{en:"Vegetation changes with landforms, soil conditions and climate.",bn:"ভূপ্রকৃতি, মাটির অবস্থা ও জলবায়ুর সঙ্গে উদ্ভিদের ধরন বদলে যায়।",hi:"धरातल, मिट्टी और जलवायु के अनुसार वनस्पति बदलती है।"},
+ narration:{
+ en:"The distribution of plants is influenced by relief, soil and climate. Land affects vegetation directly and indirectly. Fertile level land is often used for agriculture, while rough and undulating terrain may support grasslands and woodlands. Soil is also important. Sandy desert soil supports cactus and thorny bushes, while wet, marshy and deltaic soil supports mangroves. Temperature, humidity and precipitation influence the character and extent of vegetation. As temperature decreases with altitude, vegetation changes along mountain slopes.",
+ bn:"উদ্ভিদের বিস্তার ভূপ্রকৃতি, মাটি ও জলবায়ুর দ্বারা প্রভাবিত হয়। ভূমি সরাসরি ও পরোক্ষভাবে উদ্ভিদকে প্রভাবিত করে। উর্বর সমতল ভূমি সাধারণত কৃষিকাজে ব্যবহৃত হয়, আর অসমতল ও ঢেউখেলানো ভূমিতে তৃণভূমি ও বনভূমি গড়ে উঠতে পারে। মাটিও গুরুত্বপূর্ণ। মরুভূমির বালুকাময় মাটিতে ক্যাকটাস ও কাঁটাযুক্ত ঝোপ জন্মায়, আর জলাভূমি ও বদ্বীপের মাটিতে ম্যানগ্রোভ জন্মায়। তাপমাত্রা, আর্দ্রতা ও বৃষ্টিপাত উদ্ভিদের প্রকৃতি ও বিস্তার নির্ধারণ করে। উচ্চতা বাড়ার সঙ্গে তাপমাত্রা কমলে পাহাড়ে উদ্ভিদের ধরনও বদলে যায়।",
+ hi:"पौधों का वितरण धरातल, मिट्टी और जलवायु से प्रभावित होता है। भूमि वनस्पति को प्रत्यक्ष और अप्रत्यक्ष रूप से प्रभावित करती है। उपजाऊ समतल भूमि का उपयोग अक्सर खेती के लिए होता है, जबकि ऊबड़-खाबड़ और लहरदार भूमि पर घास के मैदान और वन विकसित हो सकते हैं। मिट्टी भी महत्त्वपूर्ण है। रेतीली मरुस्थलीय मिट्टी में कैक्टस और काँटेदार झाड़ियाँ उगती हैं, जबकि गीली, दलदली और डेल्टाई मिट्टी में मैंग्रोव मिलते हैं। तापमान, आर्द्रता और वर्षण वनस्पति के स्वरूप और विस्तार को प्रभावित करते हैं। ऊँचाई बढ़ने पर तापमान घटता है और पर्वतीय वनस्पति बदलती जाती है।"
+ }
+},
+{
+ title:{en:"Photoperiod, Rainfall and Forest Value",bn:"সূর্যালোকের সময়কাল, বৃষ্টিপাত ও বনের গুরুত্ব",hi:"प्रकाश-अवधि, वर्षा और वनों का महत्त्व"},
+ subtitle:{en:"Sunlight and rainfall shape plant growth",bn:"সূর্যালোক ও বৃষ্টিপাত উদ্ভিদের বৃদ্ধি নির্ধারণ করে",hi:"सूर्यप्रकाश और वर्षा पौधों की वृद्धि को प्रभावित करते हैं"},
+ emoji:"☀️ 🌦️ 🌲 💧",
+ caption:{en:"Sunlight and water sustain forests",bn:"সূর্যালোক ও জল বনকে বাঁচিয়ে রাখে",hi:"सूर्यप्रकाश और जल वनों को बनाए रखते हैं"},
+ cards:[
+  {h:{en:"Photoperiod",bn:"সূর্যালোকের সময়কাল",hi:"प्रकाश-अवधि"},p:{en:"Photoperiod means the duration of sunlight. It varies with latitude, altitude, season and length of day.",bn:"ফটোপিরিয়ড অর্থ সূর্যালোক পাওয়ার সময়কাল। অক্ষাংশ, উচ্চতা, ঋতু ও দিনের দৈর্ঘ্য অনুযায়ী এটি বদলায়।",hi:"प्रकाश-अवधि का अर्थ सूर्यप्रकाश मिलने की अवधि है। यह अक्षांश, ऊँचाई, ऋतु और दिन की लंबाई के अनुसार बदलती है।"}},
+  {h:{en:"Precipitation",bn:"বৃষ্টিপাত",hi:"वर्षण"},p:{en:"In India, most rainfall is brought by the advancing southwest monsoon and the retreating northeast monsoon.",bn:"ভারতে অধিকাংশ বৃষ্টিপাত অগ্রসর দক্ষিণ-পশ্চিম মৌসুমি বায়ু এবং প্রত্যাবর্তনকারী উত্তর-পূর্ব মৌসুমি বায়ুর মাধ্যমে হয়।",hi:"भारत में अधिकांश वर्षा आगे बढ़ते दक्षिण-पश्चिम मानसून और लौटते उत्तर-पूर्वी मानसून से होती है।"}},
+  {h:{en:"Importance of forests",bn:"বনের গুরুত্ব",hi:"वनों का महत्त्व"},p:{en:"Forests help control soil erosion, regulate stream flow, modify local climate, provide livelihoods and shelter wildlife.",bn:"বন মাটির ক্ষয় রোধ করে, জলপ্রবাহ নিয়ন্ত্রণ করে, স্থানীয় জলবায়ু বদলায়, জীবিকা ও বন্যপ্রাণীর আশ্রয় দেয়।",hi:"वन मृदा अपरदन रोकते हैं, जलधारा के प्रवाह को नियंत्रित करते हैं, स्थानीय जलवायु को प्रभावित करते हैं, आजीविका और वन्यजीवों को आश्रय देते हैं।"}}
+ ],
+ key:{en:"The chapter reports forest cover in India as 21.05 per cent according to the cited 2011 report.",bn:"অধ্যায়ে উদ্ধৃত ২০১১ সালের প্রতিবেদন অনুযায়ী ভারতে বনভূমির পরিমাণ ২১.০৫ শতাংশ বলা হয়েছে।",hi:"अध्याय में उद्धृत 2011 की रिपोर्ट के अनुसार भारत में वनावरण 21.05 प्रतिशत बताया गया है।"},
+ narration:{
+ en:"Photoperiod means the duration of sunlight received by a place. It varies with latitude, altitude, season and the length of the day. Longer sunlight during summer helps trees grow faster. Precipitation is another major factor. In India, most rainfall is brought by the advancing southwest monsoon from June to September and by the retreating northeast monsoon. Areas with heavy rainfall generally have denser vegetation. Forests are renewable resources. They help control soil erosion, regulate stream flow, modify local climate, provide humus, support industries and livelihoods, and shelter wildlife. The chapter cites a forest-cover figure of twenty-one point zero five per cent from the 2011 report.",
+ bn:"ফটোপিরিয়ড বলতে কোনো স্থানে সূর্যালোক পাওয়ার সময়কাল বোঝায়। অক্ষাংশ, উচ্চতা, ঋতু ও দিনের দৈর্ঘ্যের কারণে এটি পরিবর্তিত হয়। গ্রীষ্মকালে দীর্ঘ সময় সূর্যালোক পাওয়ায় গাছ দ্রুত বৃদ্ধি পায়। বৃষ্টিপাতও একটি প্রধান উপাদান। ভারতে জুন থেকে সেপ্টেম্বর পর্যন্ত অগ্রসর দক্ষিণ-পশ্চিম মৌসুমি বায়ু এবং প্রত্যাবর্তনকারী উত্তর-পূর্ব মৌসুমি বায়ু অধিকাংশ বৃষ্টি নিয়ে আসে। বেশি বৃষ্টিপাতের অঞ্চলে সাধারণত ঘন উদ্ভিদ জন্মায়। বন নবীকরণযোগ্য সম্পদ। এগুলি মাটির ক্ষয় রোধ করে, জলপ্রবাহ নিয়ন্ত্রণ করে, স্থানীয় জলবায়ুকে প্রভাবিত করে, মাটিতে হিউমাস যোগ করে, শিল্প ও জীবিকাকে সহায়তা করে এবং বন্যপ্রাণীকে আশ্রয় দেয়। অধ্যায়ে ২০১১ সালের প্রতিবেদনের ভিত্তিতে বনভূমির পরিমাণ একুশ দশমিক শূন্য পাঁচ শতাংশ উল্লেখ করা হয়েছে।",
+ hi:"प्रकाश-अवधि का अर्थ किसी स्थान पर सूर्यप्रकाश मिलने की अवधि है। यह अक्षांश, ऊँचाई, ऋतु और दिन की लंबाई के अनुसार बदलती है। गर्मियों में अधिक समय तक सूर्यप्रकाश मिलने से पेड़ तेजी से बढ़ते हैं। वर्षण भी एक प्रमुख कारक है। भारत में जून से सितंबर तक आगे बढ़ने वाला दक्षिण-पश्चिम मानसून और लौटता उत्तर-पूर्वी मानसून अधिकांश वर्षा लाते हैं। अधिक वर्षा वाले क्षेत्रों में सामान्यतः घनी वनस्पति होती है। वन नवीकरणीय संसाधन हैं। वे मृदा अपरदन को रोकते हैं, जलधारा के प्रवाह को नियंत्रित करते हैं, स्थानीय जलवायु को प्रभावित करते हैं, मिट्टी में ह्यूमस जोड़ते हैं, उद्योगों और आजीविका को सहारा देते हैं तथा वन्यजीवों को आश्रय देते हैं। अध्याय में 2011 की रिपोर्ट के आधार पर वनावरण 21.05 प्रतिशत बताया गया है।"
+ }
+},
+{
+ title:{en:"Ecosystems and Biomes",bn:"বাস্তুতন্ত্র ও বায়োম",hi:"पारिस्थितिकी तंत्र और बायोम"},
+ subtitle:{en:"Living things depend on one another",bn:"জীবেরা একে অপরের উপর নির্ভরশীল",hi:"जीव एक-दूसरे पर निर्भर हैं"},
+ emoji:"🌿 🐝 🦌 🌎",
+ caption:{en:"Interdependence creates balance",bn:"পারস্পরিক নির্ভরতা ভারসাম্য সৃষ্টি করে",hi:"परस्पर निर्भरता संतुलन बनाती है"},
+ cards:[
+  {h:{en:"Ecosystem",bn:"বাস্তুতন্ত্র",hi:"पारिस्थितिकी तंत्र"},p:{en:"Plants, animals and their physical environment interact and form an ecosystem. Human beings are also part of it.",bn:"উদ্ভিদ, প্রাণী ও তাদের ভৌত পরিবেশ পরস্পরের সঙ্গে মিথস্ক্রিয়া করে বাস্তুতন্ত্র গঠন করে। মানুষও এর অংশ।",hi:"पौधे, जीव-जंतु और उनका भौतिक पर्यावरण परस्पर क्रिया करके पारिस्थितिकी तंत्र बनाते हैं। मनुष्य भी इसका हिस्सा है।"}},
+  {h:{en:"Interdependence",bn:"পারস্পরিক নির্ভরতা",hi:"परस्पर निर्भरता"},p:{en:"Vegetation supports animal life. When vegetation changes, animal life in that area may also change.",bn:"উদ্ভিদ প্রাণীজীবনকে সহায়তা করে। উদ্ভিদের পরিবর্তন হলে ওই অঞ্চলের প্রাণীজগতও বদলে যেতে পারে।",hi:"वनस्पति जीव-जंतुओं को सहारा देती है। वनस्पति में बदलाव होने पर उस क्षेत्र का जीव-जगत भी बदल सकता है।"}},
+  {h:{en:"Biome",bn:"বায়োম",hi:"बायोम"},p:{en:"A very large land ecosystem with distinct vegetation and animal life is called a biome. Biomes are identified on the basis of plants.",bn:"স্বতন্ত্র উদ্ভিদ ও প্রাণীজীবনসহ বৃহৎ স্থলজ বাস্তুতন্ত্রকে বায়োম বলা হয়। উদ্ভিদের ভিত্তিতে বায়োম চিহ্নিত করা হয়।",hi:"विशिष्ट वनस्पति और जीव-जगत वाले बहुत बड़े स्थलीय पारिस्थितिकी तंत्र को बायोम कहते हैं। बायोम की पहचान पौधों के आधार पर की जाती है।"}}
+ ],
+ key:{en:"Overuse of natural resources can disturb ecological balance and threaten species.",bn:"প্রাকৃতিক সম্পদের অতিরিক্ত ব্যবহার পরিবেশের ভারসাম্য নষ্ট করে এবং প্রজাতিকে বিপন্ন করতে পারে।",hi:"प्राकृतिक संसाधनों का अत्यधिक उपयोग पारिस्थितिक संतुलन बिगाड़ सकता है और प्रजातियों को संकट में डाल सकता है।"},
+ narration:{
+ en:"An ecosystem is formed when plants, animals and their physical environment interact with one another. All living things in an area are interdependent. Human beings are also an integral part of the ecosystem. Vegetation provides food and shelter for many animals. When vegetation is altered, animal life may also change. A very large land ecosystem with distinct types of vegetation and animal life is called a biome. Biomes are identified on the basis of plants. Excessive use of natural resources, cutting trees and killing animals can disturb ecological balance and threaten species.",
+ bn:"উদ্ভিদ, প্রাণী ও তাদের ভৌত পরিবেশ পরস্পরের সঙ্গে মিথস্ক্রিয়া করলে বাস্তুতন্ত্র গড়ে ওঠে। একটি অঞ্চলের সব জীব একে অপরের উপর নির্ভরশীল। মানুষও বাস্তুতন্ত্রের অবিচ্ছেদ্য অংশ। উদ্ভিদ বহু প্রাণীকে খাদ্য ও আশ্রয় দেয়। উদ্ভিদের পরিবর্তন হলে প্রাণীজগতও বদলে যেতে পারে। স্বতন্ত্র উদ্ভিদ ও প্রাণীজীবনসহ বৃহৎ স্থলজ বাস্তুতন্ত্রকে বায়োম বলা হয়। উদ্ভিদের ভিত্তিতে বায়োম চিহ্নিত করা হয়। প্রাকৃতিক সম্পদের অতিরিক্ত ব্যবহার, গাছ কাটা ও প্রাণী হত্যা পরিবেশের ভারসাম্য নষ্ট করতে পারে এবং প্রজাতিকে বিপন্ন করতে পারে।",
+ hi:"जब पौधे, जीव-जंतु और उनका भौतिक पर्यावरण परस्पर क्रिया करते हैं, तब पारिस्थितिकी तंत्र बनता है। किसी क्षेत्र के सभी जीव एक-दूसरे पर निर्भर होते हैं। मनुष्य भी इसका अभिन्न हिस्सा है। वनस्पति अनेक जीवों को भोजन और आश्रय देती है। वनस्पति में बदलाव होने पर जीव-जगत भी बदल सकता है। विशिष्ट वनस्पति और जीव-जगत वाले बहुत बड़े स्थलीय पारिस्थितिकी तंत्र को बायोम कहते हैं। बायोम की पहचान पौधों के आधार पर की जाती है। प्राकृतिक संसाधनों का अत्यधिक उपयोग, पेड़ों की कटाई और जीवों का शिकार पारिस्थितिक संतुलन बिगाड़ सकते हैं।"
+ }
+},
+{
+ title:{en:"Tropical Evergreen and Deciduous Forests",bn:"চিরহরিৎ ও পর্ণমোচী বন",hi:"उष्णकटिबंधीय सदाबहार और पर्णपाती वन"},
+ subtitle:{en:"Two major forest types",bn:"দুটি প্রধান বনভূমির ধরন",hi:"वनों के दो प्रमुख प्रकार"},
+ emoji:"🌳 🌴 🌧️ 🍂",
+ caption:{en:"Rainfall shapes forest character",bn:"বৃষ্টিপাত বনের প্রকৃতি নির্ধারণ করে",hi:"वर्षा वनों का स्वरूप तय करती है"},
+ cards:[
+  {h:{en:"Evergreen forests",bn:"চিরহরিৎ বন",hi:"सदाबहार वन"},p:{en:"More than 200 cm rainfall; trees remain green throughout the year. Ebony, mahogany, rosewood, rubber and cinchona are important trees.",bn:"২০০ সেন্টিমিটারের বেশি বৃষ্টিপাত হয়; গাছ সারা বছর সবুজ থাকে। আবলুস, মেহগনি, রোজউড, রাবার ও সিনকোনা গুরুত্বপূর্ণ গাছ।",hi:"200 सेंटीमीटर से अधिक वर्षा; पेड़ साल भर हरे रहते हैं। आबनूस, महोगनी, रोज़वुड, रबर और सिनकोना प्रमुख पेड़ हैं।"}},
+  {h:{en:"Deciduous forests",bn:"পর্ণমোচী বন",hi:"पर्णपाती वन"},p:{en:"Also called monsoon forests. They occur in areas receiving 200–70 cm rainfall, and trees shed leaves for about six to eight weeks in the dry summer.",bn:"এগুলিকে মৌসুমি বনও বলা হয়। ২০০–৭০ সেন্টিমিটার বৃষ্টিপাতের অঞ্চলে জন্মায় এবং শুষ্ক গ্রীষ্মে প্রায় ছয় থেকে আট সপ্তাহ পাতা ঝরায়।",hi:"इन्हें मानसूनी वन भी कहते हैं। ये 200–70 सेंटीमीटर वर्षा वाले क्षेत्रों में मिलते हैं और शुष्क गर्मी में लगभग छह से आठ सप्ताह पत्तियाँ गिराते हैं।"}},
+  {h:{en:"Moist and dry deciduous",bn:"আর্দ্র ও শুষ্ক পর্ণমোচী",hi:"आर्द्र और शुष्क पर्णपाती"},p:{en:"Moist deciduous: 200–100 cm rainfall. Dry deciduous: 100–70 cm rainfall. Teak is dominant in moist deciduous forests.",bn:"আর্দ্র পর্ণমোচী: ২০০–১০০ সেন্টিমিটার বৃষ্টি। শুষ্ক পর্ণমোচী: ১০০–৭০ সেন্টিমিটার বৃষ্টি। আর্দ্র পর্ণমোচী বনে সেগুন প্রধান।",hi:"आर्द्र पर्णपाती: 200–100 सेंटीमीटर वर्षा। शुष्क पर्णपाती: 100–70 सेंटीमीटर वर्षा। आर्द्र पर्णपाती वनों में सागौन प्रमुख है।"}}
+ ],
+ key:{en:"Evergreen forests are associated with heavy rainfall; deciduous forests are adapted to a seasonal dry period.",bn:"চিরহরিৎ বন বেশি বৃষ্টিপাতের অঞ্চলে এবং পর্ণমোচী বন ঋতুভিত্তিক শুষ্ক সময়ের সঙ্গে অভিযোজিত।",hi:"सदाबहार वन अधिक वर्षा वाले क्षेत्रों से जुड़े हैं; पर्णपाती वन मौसमी शुष्क अवधि के अनुकूल होते हैं।"},
+   narration:{
+    en:"Evergreen forests grow in regions of heavy rainfall and remain green throughout the year. Deciduous forests, also called monsoon forests, shed their leaves during the dry season to conserve water.",
+    bn:"অধিক বৃষ্টিপাতের অঞ্চলে চিরহরিৎ বন জন্মায় এবং সারা বছর সবুজ থাকে। পর্ণমোচী বন, যাদের মৌসুমি বনও বলা হয়, শুষ্ক ঋতুতে জল সংরক্ষণের জন্য পাতা ঝরায়।",
+    hi:"अधिक वर्षा वाले क्षेत्रों में सदाबहार वन उगते हैं और पूरे वर्ष हरे रहते हैं। पर्णपाती वन, जिन्हें मानसूनी वन भी कहते हैं, शुष्क मौसम में पानी बचाने के लिए पत्तियाँ गिराते हैं।"
+  }
+},
+{
+  title:{en:"Thorn forests and scrubs",bn:"কাঁটাঝোপ বন ও গুল্ম",hi:"काँटेदार वन और झाड़ियाँ"},
+  subtitle:{en:"Vegetation of dry regions",bn:"শুষ্ক অঞ্চলের উদ্ভিদ",hi:"शुष्क क्षेत्रों की वनस्पति"},
+  emoji:"🌵",
+  caption:{
+    en:"Thorny plants are adapted to low rainfall.",
+    bn:"কাঁটাযুক্ত উদ্ভিদ অল্প বৃষ্টিপাতের সঙ্গে অভিযোজিত।",
+    hi:"काँटेदार पौधे कम वर्षा के अनुकूल होते हैं।"
+  },
+  cards:[
+    {h:{en:"Where they grow",bn:"কোথায় জন্মায়",hi:"कहाँ पाए जाते हैं"},p:{
+      en:"They are found in regions receiving less than 70 cm of rainfall, especially in north-western India.",
+      bn:"৭০ সেন্টিমিটারের কম বৃষ্টিপাত হয় এমন অঞ্চলে, বিশেষত উত্তর-পশ্চিম ভারতে, এদের দেখা যায়।",
+      hi:"ये 70 सेंटीमीटर से कम वर्षा वाले क्षेत्रों में, विशेषकर उत्तर-पश्चिमी भारत में पाए जाते हैं।"
+    }},
+    {h:{en:"Plant adaptations",bn:"উদ্ভিদের অভিযোজন",hi:"पौधों के अनुकूलन"},p:{
+      en:"Plants have long roots, thick or succulent stems, and small leaves or thorns to reduce water loss.",
+      bn:"জলের অপচয় কমাতে উদ্ভিদের লম্বা শিকড়, মোটা রসালো কাণ্ড এবং ছোট পাতা বা কাঁটা থাকে।",
+      hi:"पानी की हानि कम करने के लिए पौधों की जड़ें लंबी, तने मोटे और पत्तियाँ छोटी या काँटेदार होती हैं।"
+    }},
+    {h:{en:"Examples",bn:"উদাহরণ",hi:"उदाहरण"},p:{
+      en:"Acacia, palms, euphorbia and cacti are common examples.",
+      bn:"বাবলা, পাম, ইউফোরবিয়া ও ক্যাকটাস এর সাধারণ উদাহরণ।",
+      hi:"बबूल, ताड़, यूफोर्बिया और कैक्टस इसके सामान्य उदाहरण हैं।"
+    }}
+  ],
+  key:{
+    en:"Thorn forests are adapted to very low rainfall and conserve water through special plant features.",
+    bn:"কাঁটাঝোপ বন অল্প বৃষ্টিপাতের সঙ্গে অভিযোজিত এবং উদ্ভিদের বিশেষ বৈশিষ্ট্যের মাধ্যমে জল সংরক্ষণ করে।",
+    hi:"काँटेदार वन बहुत कम वर्षा के अनुकूल होते हैं और पौधों की विशेष बनावट से पानी बचाते हैं।"
+  },
+  narration:{
+    en:"Thorn forests and scrubs grow in dry regions receiving less than seventy centimetres of rainfall. Their plants have long roots, thick stems and small leaves or thorns, helping them conserve water.",
+    bn:"সত্তর সেন্টিমিটারের কম বৃষ্টিপাত হয় এমন শুষ্ক অঞ্চলে কাঁটাঝোপ বন জন্মায়। এদের উদ্ভিদের লম্বা শিকড়, মোটা কাণ্ড এবং ছোট পাতা বা কাঁটা থাকে, যা জল সংরক্ষণে সাহায্য করে।",
+    hi:"सत्तर सेंटीमीटर से कम वर्षा वाले शुष्क क्षेत्रों में काँटेदार वन पाए जाते हैं। इनके पौधों की जड़ें लंबी, तने मोटे और पत्तियाँ छोटी या काँटेदार होती हैं, जो पानी बचाने में मदद करती हैं।"
+  }
+},
+{
+  title:{en:"Montane forests",bn:"পার্বত্য বন",hi:"पर्वतीय वन"},
+  subtitle:{en:"Vegetation changes with altitude",bn:"উচ্চতার সঙ্গে উদ্ভিদের পরিবর্তন",hi:"ऊँचाई के साथ वनस्पति में बदलाव"},
+  emoji:"🏔️",
+  caption:{
+    en:"Different trees grow at different heights.",
+    bn:"বিভিন্ন উচ্চতায় বিভিন্ন ধরনের গাছ জন্মায়।",
+    hi:"अलग-अलग ऊँचाइयों पर अलग-अलग पेड़ उगते हैं।"
+  },
+  cards:[
+    {h:{en:"Lower mountain slopes",bn:"পাহাড়ের নিচের ঢাল",hi:"पहाड़ों की निचली ढलानें"},p:{
+      en:"Wet temperate forests are found at about 1,000–2,000 metres. Oak and chestnut are important trees.",
+      bn:"প্রায় ১,০০০–২,০০০ মিটার উচ্চতায় আর্দ্র নাতিশীতোষ্ণ বন দেখা যায়। ওক ও চেস্টনাট গুরুত্বপূর্ণ গাছ।",
+      hi:"लगभग 1,000–2,000 मीटर की ऊँचाई पर आर्द्र समशीतोष्ण वन पाए जाते हैं। ओक और चेस्टनट प्रमुख पेड़ हैं।"
+    }},
+    {h:{en:"Higher slopes",bn:"উঁচু পাহাড়ি ঢাল",hi:"ऊँची ढलानें"},p:{
+      en:"Coniferous trees such as pine, deodar, silver fir, spruce and cedar grow in higher temperate regions.",
+      bn:"উঁচু নাতিশীতোষ্ণ অঞ্চলে পাইন, দেওদার, সিলভার ফার, স্প্রুস ও সিডারের মতো শঙ্কুবৃক্ষ জন্মায়।",
+      hi:"ऊँचे समशीतोष्ण क्षेत्रों में चीड़, देवदार, सिल्वर फर, स्प्रूस और सीडर जैसे शंकुधारी पेड़ उगते हैं।"
+    }},
+    {h:{en:"Alpine vegetation",bn:"আল্পাইন উদ্ভিদ",hi:"अल्पाइन वनस्पति"},p:{
+      en:"Above about 3,600 metres, alpine vegetation includes grasses, mosses and lichens.",
+      bn:"প্রায় ৩,৬০০ মিটারের ওপরে আল্পাইন উদ্ভিদের মধ্যে ঘাস, মস ও লাইকেন দেখা যায়।",
+      hi:"लगभग 3,600 मीटर से ऊपर अल्पाइन वनस्पति में घास, मॉस और लाइकेन पाए जाते हैं।"
+    }}
+  ],
+  key:{
+    en:"Mountain vegetation changes in stages as altitude increases.",
+    bn:"উচ্চতা বাড়ার সঙ্গে সঙ্গে পাহাড়ি উদ্ভিদের ধরন ধাপে ধাপে বদলে যায়।",
+    hi:"ऊँचाई बढ़ने के साथ पर्वतीय वनस्पति के प्रकार क्रमशः बदलते हैं।"
+  },
+  narration:{
+    en:"In mountainous regions, vegetation changes with altitude. Oak and chestnut grow in lower temperate areas. Higher slopes support coniferous trees such as pine and deodar. At still greater heights, alpine grasses, mosses and lichens appear.",
+    bn:"পার্বত্য অঞ্চলে উচ্চতার সঙ্গে উদ্ভিদের পরিবর্তন ঘটে। নিচের নাতিশীতোষ্ণ অঞ্চলে ওক ও চেস্টনাট জন্মায়। আরও উঁচু ঢালে পাইন ও দেওদারের মতো শঙ্কুবৃক্ষ দেখা যায়। আরও বেশি উচ্চতায় আল্পাইন ঘাস, মস ও লাইকেন জন্মায়।",
+    hi:"पर्वतीय क्षेत्रों में ऊँचाई के साथ वनस्पति बदलती है। निचले समशीतोष्ण क्षेत्रों में ओक और चेस्टनट उगते हैं। ऊँची ढलानों पर चीड़ और देवदार जैसे शंकुधारी पेड़ मिलते हैं। इससे भी अधिक ऊँचाई पर अल्पाइन घास, मॉस और लाइकेन पाए जाते हैं।"
+  }
+},
+{
+  title:{en:"Mangrove forests",bn:"ম্যানগ্রোভ বন",hi:"मैंग्रोव वन"},
+  subtitle:{en:"Forests of tidal coastal areas",bn:"জোয়ারভাটার উপকূলীয় অঞ্চলের বন",hi:"ज्वारीय तटीय क्षेत्रों के वन"},
+  emoji:"🌊",
+  caption:{
+    en:"Mangroves grow in coastal deltas.",
+    bn:"উপকূলীয় বদ্বীপ অঞ্চলে ম্যানগ্রোভ জন্মায়।",
+    hi:"मैंग्रोव तटीय डेल्टा क्षेत्रों में उगते हैं।"
+  },
+  cards:[
+    {h:{en:"Where they grow",bn:"কোথায় জন্মায়",hi:"कहाँ पाए जाते हैं"},p:{
+      en:"Mangrove forests grow in tidal areas, especially in the deltas of the Ganga, Mahanadi, Krishna, Godavari and Kaveri.",
+      bn:"জোয়ারভাটার অঞ্চলে, বিশেষত গঙ্গা, মহানদী, কৃষ্ণা, গোদাবরী ও কাবেরী নদীর বদ্বীপে ম্যানগ্রোভ বন জন্মায়।",
+      hi:"मैंग्रोव वन ज्वारीय क्षेत्रों में, विशेषकर गंगा, महानदी, कृष्णा, गोदावरी और कावेरी के डेल्टा में उगते हैं।"
+    }},
+    {h:{en:"Important tree",bn:"গুরুত্বপূর্ণ গাছ",hi:"प्रमुख पेड़"},p:{
+      en:"The Sundari tree is an important species of the Ganga-Brahmaputra delta.",
+      bn:"গঙ্গা-ব্রহ্মপুত্র বদ্বীপের একটি গুরুত্বপূর্ণ গাছ হলো সুন্দরী।",
+      hi:"गंगा-ब्रह्मपुत्र डेल्टा का एक प्रमुख पेड़ सुंदरी है।"
+    }},
+    {h:{en:"Wildlife",bn:"বন্যপ্রাণী",hi:"वन्यजीव"},p:{
+      en:"The mangrove forests provide habitat for the Royal Bengal Tiger, turtles, crocodiles and many other animals.",
+      bn:"ম্যানগ্রোভ বন রয়্যাল বেঙ্গল টাইগার, কচ্ছপ, কুমির এবং অন্যান্য প্রাণীর আবাসস্থল।",
+      hi:"मैंग्रोव वन रॉयल बंगाल टाइगर, कछुओं, मगरमच्छों और कई अन्य जीवों का आवास हैं।"
+    }}
+  ],
+  key:{
+    en:"Mangroves are tidal forests that support distinctive coastal wildlife.",
+    bn:"ম্যানগ্রোভ হলো জোয়ারভাটার বন, যা উপকূলীয় বিশেষ ধরনের বন্যপ্রাণীকে আশ্রয় দেয়।",
+    hi:"मैंग्रोव ज्वारीय वन हैं, जो विशिष्ट तटीय वन्यजीवों को आश्रय देते हैं।"
+  },
+  narration:{
+    en:"Mangrove forests grow in tidal coastal areas and river deltas. The Sundari tree is an important species in the Ganga-Brahmaputra delta. These forests provide shelter to the Royal Bengal Tiger, turtles, crocodiles and many other animals.",
+    bn:"জোয়ারভাটার উপকূলীয় অঞ্চল ও নদীর বদ্বীপে ম্যানগ্রোভ বন জন্মায়। গঙ্গা-ব্রহ্মপুত্র বদ্বীপে সুন্দরী একটি গুরুত্বপূর্ণ গাছ। এই বন রয়্যাল বেঙ্গল টাইগার, কচ্ছপ, কুমির এবং আরও অনেক প্রাণীকে আশ্রয় দেয়।",
+    hi:"मैंग्रोव वन ज्वारीय तटीय क्षेत्रों और नदी डेल्टा में उगते हैं। गंगा-ब्रह्मपुत्र डेल्टा में सुंदरी एक प्रमुख पेड़ है। ये वन रॉयल बंगाल टाइगर, कछुओं, मगरमच्छों और अनेक अन्य जीवों को आश्रय देते हैं।"
+  }
+},
+
+{
+  title:{en:"Medicinal Plants",bn:"ঔষধি উদ্ভিদ",hi:"औषधीय पौधे"},
+  subtitle:{en:"Plants and their traditional uses",bn:"উদ্ভিদ ও তাদের ঐতিহ্যগত ব্যবহার",hi:"पौधे और उनके पारंपरिक उपयोग"},
+  emoji:"🌿 🍃 🌱",
+  caption:{en:"Plants are valuable natural resources",bn:"উদ্ভিদ মূল্যবান প্রাকৃতিক সম্পদ",hi:"पौधे मूल्यवान प्राकृतिक संसाधन हैं"},
+  cards:[
+    {h:{en:"Examples",bn:"উদাহরণ",hi:"उदाहरण"},p:{
+      en:"The chapter mentions neem, tulsi, jamun, arjun, babool, sarpagandha and kachnar among medicinal plants.",
+      bn:"অধ্যায়ে ঔষধি উদ্ভিদের উদাহরণ হিসেবে নিম, তুলসী, জাম, অর্জুন, বাবলা, সর্পগন্ধা ও কচনারের উল্লেখ রয়েছে।",
+      hi:"अध्याय में औषधीय पौधों के उदाहरण के रूप में नीम, तुलसी, जामुन, अर्जुन, बबूल, सर्पगंधा और कचनार का उल्लेख है।"
+    }},
+    {h:{en:"Traditional knowledge",bn:"ঐতিহ্যগত জ্ঞান",hi:"पारंपरिक ज्ञान"},p:{
+      en:"The textbook records traditional uses of several plants. These descriptions are cultural and textbook references, not medical advice.",
+      bn:"পাঠ্যবইয়ে কয়েকটি উদ্ভিদের ঐতিহ্যগত ব্যবহারের কথা বলা হয়েছে। এগুলি সাংস্কৃতিক ও পাঠ্যবইয়ের তথ্য, চিকিৎসা-পরামর্শ নয়।",
+      hi:"पाठ्यपुस्तक में कई पौधों के पारंपरिक उपयोग बताए गए हैं। ये सांस्कृतिक और पाठ्यपुस्तक संबंधी विवरण हैं, चिकित्सा सलाह नहीं।"
+    }},
+    {h:{en:"Conservation",bn:"সংরক্ষণ",hi:"संरक्षण"},p:{
+      en:"Protecting plant diversity also protects ecological knowledge and the habitats that sustain life.",
+      bn:"উদ্ভিদ বৈচিত্র্য রক্ষা করলে পরিবেশগত জ্ঞান ও জীবনের সহায়ক আবাসস্থলও সুরক্ষিত হয়।",
+      hi:"पादप विविधता की रक्षा से पारिस्थितिक ज्ञान और जीवन को सहारा देने वाले आवास भी सुरक्षित रहते हैं।"
+    }}
+  ],
+  key:{en:"Plants provide resources and preserve valuable ecological and traditional knowledge.",bn:"উদ্ভিদ সম্পদ জোগায় এবং মূল্যবান পরিবেশগত ও ঐতিহ্যগত জ্ঞান সংরক্ষণ করে।",hi:"पौधे संसाधन देते हैं और मूल्यवान पारिस्थितिक तथा पारंपरिक ज्ञान को बनाए रखते हैं।"},
+  narration:{
+    en:"India has many plants that are valued for traditional uses. The chapter mentions neem, tulsi, jamun, arjun, babool, sarpagandha and kachnar. These examples show how people have developed knowledge of local plants over generations. Such textbook references should not be treated as instructions for self-medication. Protecting plant diversity also protects habitats and traditional ecological knowledge.",
+    bn:"ভারতে বহু উদ্ভিদ রয়েছে যেগুলি ঐতিহ্যগত ব্যবহারের জন্য মূল্যবান। অধ্যায়ে নিম, তুলসী, জাম, অর্জুন, বাবলা, সর্পগন্ধা ও কচনারের উল্লেখ রয়েছে। এই উদাহরণগুলি দেখায় যে প্রজন্মের পর প্রজন্ম মানুষ স্থানীয় উদ্ভিদ সম্পর্কে জ্ঞান অর্জন করেছে। পাঠ্যবইয়ের এই তথ্যকে নিজে নিজে ওষুধ ব্যবহারের নির্দেশ হিসেবে নেওয়া উচিত নয়। উদ্ভিদ বৈচিত্র্য রক্ষা করলে আবাসস্থল ও ঐতিহ্যগত পরিবেশগত জ্ঞানও রক্ষা পায়।",
+    hi:"भारत में अनेक पौधे पारंपरिक उपयोगों के लिए मूल्यवान माने जाते हैं। अध्याय में नीम, तुलसी, जामुन, अर्जुन, बबूल, सर्पगंधा और कचनार का उल्लेख है। ये उदाहरण दिखाते हैं कि पीढ़ियों से लोगों ने स्थानीय पौधों का ज्ञान विकसित किया है। पाठ्यपुस्तक के इन विवरणों को स्वयं दवा लेने के निर्देश न समझें। पादप विविधता की रक्षा से आवास और पारंपरिक पारिस्थितिक ज्ञान भी सुरक्षित रहते हैं।"
+  }
+},
+{
+  title:{en:"Wildlife of India",bn:"ভারতের বন্যপ্রাণী",hi:"भारत के वन्यजीव"},
+  subtitle:{en:"Animals live in different habitats",bn:"বিভিন্ন আবাসস্থলে প্রাণীদের বসবাস",hi:"अलग-अलग आवासों में जीव-जंतु"},
+  emoji:"🐘 🦏 🐅 🦚",
+  caption:{en:"Every habitat supports its own wildlife",bn:"প্রতিটি আবাসস্থল নিজস্ব বন্যপ্রাণীকে আশ্রয় দেয়",hi:"हर आवास अपने वन्यजीवों को सहारा देता है"},
+  cards:[
+    {h:{en:"Forests and grasslands",bn:"বন ও তৃণভূমি",hi:"वन और घास के मैदान"},p:{
+      en:"Elephants, tigers, lions, leopards, deer and many birds inhabit India's forests and grasslands.",
+      bn:"হাতি, বাঘ, সিংহ, চিতাবাঘ, হরিণ ও বহু পাখি ভারতের বন ও তৃণভূমিতে বাস করে।",
+      hi:"हाथी, बाघ, सिंह, तेंदुए, हिरण और अनेक पक्षी भारत के वनों तथा घास के मैदानों में रहते हैं।"
+    }},
+    {h:{en:"Mountains and cold deserts",bn:"পাহাড় ও শীতল মরুভূমি",hi:"पर्वत और शीत मरुस्थल"},p:{
+      en:"Yak, Tibetan antelope, bharal, kiang, ibex, snow leopard and red panda are examples associated with Himalayan and high-altitude habitats.",
+      bn:"ইয়াক, তিব্বতি অ্যান্টিলোপ, ভরাল, কিয়াং, আইবেক্স, তুষারচিতাবাঘ ও লাল পান্ডা হিমালয় ও উচ্চ পার্বত্য আবাসস্থলের উদাহরণ।",
+      hi:"याक, तिब्बती मृग, भरल, किआंग, आइबेक्स, हिम तेंदुआ और लाल पांडा हिमालयी तथा ऊँचाई वाले आवासों के उदाहरण हैं।"
+    }},
+    {h:{en:"Wetlands and coasts",bn:"জলাভূমি ও উপকূল",hi:"आर्द्रभूमि और तट"},p:{
+      en:"Crocodiles, gharials, turtles and many resident and migratory birds depend on wetlands and coastal habitats.",
+      bn:"কুমির, ঘড়িয়াল, কচ্ছপ এবং বহু স্থানীয় ও পরিযায়ী পাখি জলাভূমি ও উপকূলীয় আবাসস্থলের উপর নির্ভরশীল।",
+      hi:"मगरमच्छ, घड़ियाल, कछुए और अनेक स्थानीय तथा प्रवासी पक्षी आर्द्रभूमियों और तटीय आवासों पर निर्भर करते हैं।"
+    }}
+  ],
+  key:{en:"Wildlife diversity is closely linked to the variety of natural habitats.",bn:"বন্যপ্রাণীর বৈচিত্র্য প্রাকৃতিক আবাসস্থলের বৈচিত্র্যের সঙ্গে ঘনিষ্ঠভাবে যুক্ত।",hi:"वन्यजीवों की विविधता प्राकृतिक आवासों की विविधता से गहराई से जुड़ी है।"},
+  narration:{
+    en:"India's varied habitats support a rich range of wildlife. Elephants, tigers, lions, leopards, deer and many birds live in forests and grasslands. High mountain regions support animals such as yak, Tibetan antelope, bharal, kiang, ibex, snow leopard and red panda. Wetlands and coastal areas provide habitats for crocodiles, gharials, turtles and many resident and migratory birds. Protecting habitats is essential for protecting these animals.",
+    bn:"ভারতের বিভিন্ন আবাসস্থলে নানা ধরনের বন্যপ্রাণী বাস করে। বন ও তৃণভূমিতে হাতি, বাঘ, সিংহ, চিতাবাঘ, হরিণ ও বহু পাখি দেখা যায়। উচ্চ পার্বত্য অঞ্চলে ইয়াক, তিব্বতি অ্যান্টিলোপ, ভরাল, কিয়াং, আইবেক্স, তুষারচিতাবাঘ ও লাল পান্ডার মতো প্রাণী বাস করে। জলাভূমি ও উপকূল কুমির, ঘড়িয়াল, কচ্ছপ এবং বহু স্থানীয় ও পরিযায়ী পাখিকে আশ্রয় দেয়। এসব প্রাণী রক্ষার জন্য তাদের আবাসস্থল রক্ষা করা জরুরি।",
+    hi:"भारत के विविध आवास अनेक प्रकार के वन्यजीवों को सहारा देते हैं। वनों और घास के मैदानों में हाथी, बाघ, सिंह, तेंदुए, हिरण और अनेक पक्षी रहते हैं। ऊँचे पर्वतीय क्षेत्रों में याक, तिब्बती मृग, भरल, किआंग, आइबेक्स, हिम तेंदुआ और लाल पांडा जैसे जीव मिलते हैं। आर्द्रभूमियाँ और तटीय क्षेत्र मगरमच्छों, घड़ियालों, कछुओं तथा अनेक स्थानीय और प्रवासी पक्षियों को आश्रय देते हैं। इन जीवों की रक्षा के लिए उनके आवासों का संरक्षण आवश्यक है।"
+  }
+},
+{
+  title:{en:"Threats and Conservation",bn:"বিপদ ও সংরক্ষণ",hi:"खतरे और संरक्षण"},
+  subtitle:{en:"Protecting biodiversity for the future",bn:"ভবিষ্যতের জন্য জীববৈচিত্র্য রক্ষা",hi:"भविष्य के लिए जैव विविधता की रक्षा"},
+  emoji:"🌳 🛡️ 🐅 🌏",
+  caption:{en:"Conservation is a shared responsibility",bn:"সংরক্ষণ আমাদের সকলের দায়িত্ব",hi:"संरक्षण हम सबकी जिम्मेदारी है"},
+  cards:[
+    {h:{en:"Major threats",bn:"প্রধান বিপদ",hi:"प्रमुख खतरे"},p:{
+      en:"Habitat loss, deforestation, pollution, hunting and overuse of resources threaten plants and animals.",
+      bn:"আবাসস্থল ধ্বংস, বন উজাড়, দূষণ, শিকার ও সম্পদের অতিরিক্ত ব্যবহার উদ্ভিদ ও প্রাণীর জন্য বিপদ সৃষ্টি করে।",
+      hi:"आवास का नाश, वनों की कटाई, प्रदूषण, शिकार और संसाधनों का अत्यधिक उपयोग पौधों तथा जीवों के लिए खतरा हैं।"
+    }},
+    {h:{en:"Protected areas",bn:"সংরক্ষিত অঞ্চল",hi:"संरक्षित क्षेत्र"},p:{
+      en:"National parks, wildlife sanctuaries and biosphere reserves help protect habitats and species.",
+      bn:"জাতীয় উদ্যান, বন্যপ্রাণী অভয়ারণ্য ও জীবমণ্ডল সংরক্ষণক্ষেত্র আবাসস্থল ও প্রজাতিকে রক্ষা করতে সাহায্য করে।",
+      hi:"राष्ट्रीय उद्यान, वन्यजीव अभयारण्य और जैवमंडल आरक्षित क्षेत्र आवासों तथा प्रजातियों की रक्षा में मदद करते हैं।"
+    }},
+    {h:{en:"Conservation programmes",bn:"সংরক্ষণ কর্মসূচি",hi:"संरक्षण कार्यक्रम"},p:{
+      en:"Programmes such as Project Tiger and Project Rhino focus attention on threatened wildlife.",
+      bn:"প্রজেক্ট টাইগার ও প্রজেক্ট রাইনোর মতো কর্মসূচি বিপন্ন বন্যপ্রাণী রক্ষায় গুরুত্ব দেয়।",
+      hi:"प्रोजेक्ट टाइगर और प्रोजेक्ट राइनो जैसे कार्यक्रम संकटग्रस्त वन्यजीवों की रक्षा पर ध्यान देते हैं।"
+    }}
+  ],
+  key:{en:"Conservation protects species, habitats and the ecological balance on which people also depend.",bn:"সংরক্ষণ প্রজাতি, আবাসস্থল ও সেই পরিবেশগত ভারসাম্য রক্ষা করে যার উপর মানুষও নির্ভরশীল।",hi:"संरक्षण प्रजातियों, आवासों और उस पारिस्थितिक संतुलन की रक्षा करता है जिस पर मनुष्य भी निर्भर हैं।"},
+  narration:{
+    en:"Natural vegetation and wildlife face many threats. Habitat loss, deforestation, pollution, hunting and excessive use of resources can reduce biodiversity. Conservation protects both species and the habitats they need. National parks, wildlife sanctuaries and biosphere reserves are important protected areas. Programmes such as Project Tiger and Project Rhino focus attention on threatened animals. Conservation is a shared responsibility of governments, communities and individuals.",
+    bn:"প্রাকৃতিক উদ্ভিদ ও বন্যপ্রাণী নানা বিপদের মুখোমুখি। আবাসস্থল ধ্বংস, বন উজাড়, দূষণ, শিকার ও সম্পদের অতিরিক্ত ব্যবহার জীববৈচিত্র্য কমিয়ে দিতে পারে। সংরক্ষণ প্রজাতি এবং তাদের প্রয়োজনীয় আবাসস্থল—উভয়কেই রক্ষা করে। জাতীয় উদ্যান, বন্যপ্রাণী অভয়ারণ্য ও জীবমণ্ডল সংরক্ষণক্ষেত্র গুরুত্বপূর্ণ সংরক্ষিত অঞ্চল। প্রজেক্ট টাইগার ও প্রজেক্ট রাইনোর মতো কর্মসূচি বিপন্ন প্রাণীদের রক্ষায় কাজ করে। সরকার, সমাজ ও ব্যক্তির সম্মিলিত দায়িত্ব হলো সংরক্ষণ।",
+    hi:"प्राकृतिक वनस्पति और वन्यजीव अनेक खतरों का सामना करते हैं। आवास का नाश, वनों की कटाई, प्रदूषण, शिकार और संसाधनों का अत्यधिक उपयोग जैव विविधता घटा सकते हैं। संरक्षण प्रजातियों और उनके आवश्यक आवासों, दोनों की रक्षा करता है। राष्ट्रीय उद्यान, वन्यजीव अभयारण्य और जैवमंडल आरक्षित क्षेत्र महत्त्वपूर्ण संरक्षित क्षेत्र हैं। प्रोजेक्ट टाइगर और प्रोजेक्ट राइनो जैसे कार्यक्रम संकटग्रस्त जीवों की रक्षा पर ध्यान देते हैं। संरक्षण सरकार, समुदायों और व्यक्तियों की साझा जिम्मेदारी है।"
+  }
+},
+{
+  title:{en:"Chapter Recap",bn:"অধ্যায়ের সারসংক্ষেপ",hi:"अध्याय का पुनरावलोकन"},
+  subtitle:{en:"The big ideas to remember",bn:"মনে রাখার মূল বিষয়গুলি",hi:"याद रखने योग्य मुख्य बातें"},
+  emoji:"🌍 🌱 🐾 📚",
+  caption:{en:"Understand nature. Value life. Protect biodiversity.",bn:"প্রকৃতিকে বোঝো। জীবনকে মূল্য দাও। জীববৈচিত্র্য রক্ষা করো।",hi:"प्रकृति को समझें। जीवन का सम्मान करें। जैव विविधता बचाएँ।"},
+  cards:[
+    {h:{en:"Vegetation patterns",bn:"উদ্ভিদের ধরন",hi:"वनस्पति के प्रकार"},p:{
+      en:"India has tropical evergreen, deciduous, thorn, montane and mangrove forests.",
+      bn:"ভারতে উষ্ণমণ্ডলীয় চিরহরিৎ, পর্ণমোচী, কাঁটাঝোপ, পার্বত্য ও ম্যানগ্রোভ বন রয়েছে।",
+      hi:"भारत में उष्णकटिबंधीय सदाबहार, पर्णपाती, काँटेदार, पर्वतीय और मैंग्रोव वन पाए जाते हैं।"
+    }},
+    {h:{en:"Nature is connected",bn:"প্রকৃতি পরস্পর সংযুক্ত",hi:"प्रकृति परस्पर जुड़ी है"},p:{
+      en:"Climate, soil, landforms, plants, animals and people are connected within ecosystems.",
+      bn:"বাস্তুতন্ত্রে জলবায়ু, মাটি, ভূপ্রকৃতি, উদ্ভিদ, প্রাণী ও মানুষ পরস্পরের সঙ্গে যুক্ত।",
+      hi:"पारिस्थितिकी तंत्र में जलवायु, मिट्टी, धरातल, पौधे, जीव और मनुष्य एक-दूसरे से जुड़े हैं।"
+    }},
+    {h:{en:"Our responsibility",bn:"আমাদের দায়িত্ব",hi:"हमारी जिम्मेदारी"},p:{
+      en:"Protect forests, respect wildlife and support the conservation of natural habitats.",
+      bn:"বন রক্ষা করো, বন্যপ্রাণীকে সম্মান করো এবং প্রাকৃতিক আবাসস্থল সংরক্ষণে সহায়তা করো।",
+      hi:"वनों की रक्षा करें, वन्यजीवों का सम्मान करें और प्राकृतिक आवासों के संरक्षण में सहयोग दें।"
+    }}
+  ],
+  key:{en:"Healthy ecosystems and biodiversity are essential for the well-being of present and future generations.",bn:"বর্তমান ও ভবিষ্যৎ প্রজন্মের কল্যাণের জন্য সুস্থ বাস্তুতন্ত্র ও জীববৈচিত্র্য অপরিহার্য।",hi:"वर्तमान और भविष्य की पीढ़ियों के कल्याण के लिए स्वस्थ पारिस्थितिकी तंत्र और जैव विविधता आवश्यक हैं।"},
+  narration:{
+    en:"Let us recap. Natural vegetation grows without direct human help. Flora means plant life, and fauna means animal life. Relief, soil, temperature, photoperiod and rainfall influence vegetation. India's major vegetation types are tropical evergreen, deciduous, thorn, montane and mangrove forests. Plants, animals and their physical surroundings interact in ecosystems. India's wildlife depends on many different habitats. Habitat destruction and other human pressures threaten biodiversity. Protected areas and conservation programmes help safeguard nature. Understanding nature is the first step; protecting it is our shared responsibility.",
+    bn:"চলো, অধ্যায়টি সংক্ষেপে মনে করি। প্রাকৃতিক উদ্ভিদ মানুষের সরাসরি সাহায্য ছাড়া জন্মায়। ফ্লোরা মানে উদ্ভিদজগৎ এবং ফনা মানে প্রাণীজগৎ। ভূপ্রকৃতি, মাটি, তাপমাত্রা, সূর্যালোকের সময়কাল ও বৃষ্টিপাত উদ্ভিদের বিস্তারকে প্রভাবিত করে। ভারতের প্রধান উদ্ভিদপ্রকার হলো চিরহরিৎ, পর্ণমোচী, কাঁটাঝোপ, পার্বত্য ও ম্যানগ্রোভ বন। উদ্ভিদ, প্রাণী ও তাদের ভৌত পরিবেশ মিলে বাস্তুতন্ত্র গঠন করে। ভারতের বন্যপ্রাণী নানা আবাসস্থলের উপর নির্ভরশীল। আবাসস্থল ধ্বংস ও মানুষের নানা চাপ জীববৈচিত্র্যকে বিপন্ন করে। সংরক্ষিত অঞ্চল ও কর্মসূচি প্রকৃতিকে রক্ষা করতে সাহায্য করে। প্রকৃতিকে বোঝা প্রথম পদক্ষেপ; তাকে রক্ষা করা আমাদের সম্মিলিত দায়িত্ব।",
+    hi:"आइए अध्याय को दोहराएँ। प्राकृतिक वनस्पति बिना प्रत्यक्ष मानवीय सहायता के उगती है। फ्लोरा का अर्थ पौधों की दुनिया और फौना का अर्थ जीव-जंतुओं की दुनिया है। धरातल, मिट्टी, तापमान, प्रकाश-अवधि और वर्षा वनस्पति को प्रभावित करते हैं। भारत के प्रमुख वन प्रकार सदाबहार, पर्णपाती, काँटेदार, पर्वतीय और मैंग्रोव वन हैं। पौधे, जीव-जंतु और उनका भौतिक पर्यावरण मिलकर पारिस्थितिकी तंत्र बनाते हैं। भारत के वन्यजीव अनेक आवासों पर निर्भर हैं। आवासों का नाश और मानवीय दबाव जैव विविधता के लिए खतरा हैं। संरक्षित क्षेत्र और संरक्षण कार्यक्रम प्रकृति की रक्षा करते हैं। प्रकृति को समझना पहला कदम है; उसकी रक्षा करना हम सबकी साझा जिम्मेदारी है।"
+  }
+}
+];
+
+const ui = {
+  title:document.getElementById("sceneTitle"),
+  subtitle:document.getElementById("sceneSubtitle"),
+  emoji:document.getElementById("sceneEmoji"),
+  caption:document.getElementById("visualCaption"),
+  number:document.getElementById("sceneNumber"),
+  counter:document.getElementById("sceneCounter"),
+  grid:document.getElementById("infoGrid"),
+  key:document.getElementById("keyline"),
+  progress:document.getElementById("progress"),
+  narration:document.getElementById("narrationText"),
+  status:document.getElementById("voiceStatus"),
+  previous:document.getElementById("previousBtn"),
+  next:document.getElementById("nextBtn")
+};
+
+let currentScene = 0;
+let currentLanguage = "en";
+let narrationActive = false;
+let narrationPaused = false;
+let narrationIndex = 0;
+let voiceGeneration = 0;
+let voiceTimer = null;
+const speech = ("speechSynthesis" in window) ? window.speechSynthesis : null;
+
+function textFor(value){
+  if(!value) return "";
+  return value[currentLanguage] || value.en || "";
+}
+function renderScene(index){
+  currentScene = Math.max(0,Math.min(index,scenes.length-1));
+  const scene = scenes[currentScene];
+  ui.title.textContent = textFor(scene.title);
+  ui.subtitle.textContent = textFor(scene.subtitle);
+  ui.emoji.textContent = scene.emoji || "🌿";
+  ui.caption.textContent = textFor(scene.caption);
+  ui.number.textContent = "SCENE " + String(currentScene+1).padStart(2,"0");
+  ui.counter.textContent = "Scene " + (currentScene+1) + " / " + scenes.length;
+  ui.progress.style.width = ((currentScene+1)/scenes.length*100) + "%";
+  ui.key.textContent = textFor(scene.key);
+  ui.grid.innerHTML = "";
+  scene.cards.forEach(card=>{
+    const article = document.createElement("article");
+    article.className = "info";
+    const heading = document.createElement("h3");
+    const paragraph = document.createElement("p");
+    heading.textContent = textFor(card.h);
+    paragraph.textContent = textFor(card.p);
+    article.append(heading,paragraph);
+    ui.grid.appendChild(article);
+  });
+  ui.previous.disabled = currentScene === 0;
+  ui.next.textContent = currentScene === scenes.length-1 ? "End of Chapter ✓" : "Next Scene →";
+  document.getElementById("finishBtn").textContent =
+    currentScene === scenes.length-1 ? "Back to First Scene ↑" : "Go to Final Recap ↓";
+  ui.narration.textContent = textFor(scene.narration);
+}
+function setLanguage(language){
+  if(!["en","bn","hi"].includes(language)) return;
+  const wasPlaying = narrationActive && !narrationPaused;
+  currentLanguage = language;
+  document.querySelectorAll("#languageBar button").forEach(button=>{
+    button.classList.toggle("active",button.dataset.lang===language);
+  });
+  renderScene(currentScene);
+  if(narrationActive){
+    cancelSpeech();
+    narrationIndex = currentScene;
+    narrationPaused = false;
+    if(wasPlaying) speakCurrentScene();
+    else ui.status.textContent = "Language changed. Press Resume to continue.";
+  }
+}
+function cancelSpeech(){
+  voiceGeneration++;
+  if(voiceTimer){clearTimeout(voiceTimer);voiceTimer=null;}
+  if(speech) speech.cancel();
+}
+function chooseVoice(language){
+  if(!speech) return null;
+  const voices = speech.getVoices();
+  const prefixes = {en:["en-IN","en-GB","en-US","en"],bn:["bn-IN","bn-BD","bn"],hi:["hi-IN","hi"]}[language];
+  for(const prefix of prefixes){
+    const found = voices.find(v=>v.lang && v.lang.toLowerCase().startsWith(prefix.toLowerCase()));
+    if(found) return found;
+  }
+  return null;
+}
+function speakCurrentScene(){
+  if(!speech){
+    ui.status.textContent = "Speech narration is not supported in this browser. Read the on-screen narration.";
+    narrationActive = false;
+    return;
+  }
+  if(!narrationActive || narrationPaused) return;
+  if(narrationIndex >= scenes.length){
+    narrationActive = false;
+    narrationPaused = false;
+    ui.status.textContent = "Chapter narration complete.";
+    return;
+  }
+  currentScene = narrationIndex;
+  renderScene(currentScene);
+  const generation = voiceGeneration;
+  const utterance = new SpeechSynthesisUtterance(textFor(scenes[narrationIndex].narration));
+  utterance.lang = {en:"en-IN",bn:"bn-IN",hi:"hi-IN"}[currentLanguage];
+  utterance.rate = 0.94;
+  utterance.pitch = 1;
+  const voice = chooseVoice(currentLanguage);
+  if(voice) utterance.voice = voice;
+  ui.status.textContent = "Playing scene " + (narrationIndex+1) + " of " + scenes.length + "…";
+  utterance.onend = ()=>{
+    if(generation !== voiceGeneration || !narrationActive || narrationPaused) return;
+    narrationIndex++;
+    voiceTimer = setTimeout(()=>{
+      voiceTimer = null;
+      speakCurrentScene();
+    },350);
+  };
+  utterance.onerror = event=>{
+    if(generation !== voiceGeneration) return;
+    if(event.error === "canceled" || event.error === "interrupted") return;
+    ui.status.textContent = "Voice playback stopped. Try Play Narration again.";
+    narrationActive = false;
+    narrationPaused = false;
+  };
+  speech.speak(utterance);
+}
+function playNarration(){
+  cancelSpeech();
+  narrationActive = true;
+  narrationPaused = false;
+  narrationIndex = currentScene;
+  speakCurrentScene();
+}
+function pauseNarration(){
+  if(!narrationActive) return;
+  narrationPaused = true;
+  if(speech) speech.pause();
+  ui.status.textContent = "Narration paused.";
+}
+function resumeNarration(){
+  if(!narrationActive){
+    playNarration();
+    return;
+  }
+  if(!narrationPaused) return;
+  narrationPaused = false;
+  if(speech && speech.paused){
+    speech.resume();
+    ui.status.textContent = "Narration resumed.";
+  }else{
+    cancelSpeech();
+    narrationActive = true;
+    speakCurrentScene();
+  }
+}
+function stopNarration(){
+  cancelSpeech();
+  narrationActive = false;
+  narrationPaused = false;
+  narrationIndex = currentScene;
+  ui.status.textContent = "Narration stopped.";
+}
+function goToScene(index){
+  const wasPlaying = narrationActive && !narrationPaused;
+  if(narrationActive) cancelSpeech();
+  narrationIndex = Math.max(0,Math.min(index,scenes.length-1));
+  renderScene(narrationIndex);
+  if(wasPlaying){
+    narrationActive = true;
+    narrationPaused = false;
+    speakCurrentScene();
+  }else{
+    narrationActive = false;
+    narrationPaused = false;
+  }
+}
+
+document.getElementById("languageBar").addEventListener("click",event=>{
+  const button = event.target.closest("button[data-lang]");
+  if(button) setLanguage(button.dataset.lang);
+});
+ui.previous.addEventListener("click",()=>goToScene(currentScene-1));
+ui.next.addEventListener("click",()=>{
+  if(currentScene < scenes.length-1) goToScene(currentScene+1);
+  else stopNarration();
+});
+document.getElementById("playBtn").addEventListener("click",playNarration);
+document.getElementById("pauseBtn").addEventListener("click",pauseNarration);
+document.getElementById("resumeBtn").addEventListener("click",resumeNarration);
+document.getElementById("stopBtn").addEventListener("click",stopNarration);
+document.getElementById("restartBtn").addEventListener("click",()=>{
+  stopNarration();
+  renderScene(0);
+});
+document.getElementById("finishBtn").addEventListener("click",()=>{
+  goToScene(currentScene===scenes.length-1 ? 0 : scenes.length-1);
+});
+window.addEventListener("pagehide",()=>{
+  cancelSpeech();
+  narrationActive=false;
+});
+if(speech && speech.onvoiceschanged !== undefined){
+  speech.onvoiceschanged = ()=>{};
+}
+renderScene(0);
+</script>
+<footer class="footer">
+  <strong>Animation By Pratik Roy</strong>
+  <span>Study Extraordinary</span>
+</footer>
+</body>
+</html>
